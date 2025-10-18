@@ -1,0 +1,219 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System of Love.exe</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: #0b0c10;
+    color: #00ffcc;
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: background 1s ease;
+  }
+
+  #terminal {
+    width: 90%;
+    max-width: 500px;
+    height: 60%;
+    overflow-y: auto;
+    border: 2px solid #00ffcc;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px #00ffcc;
+    font-size: 14px;
+    white-space: pre-wrap;
+  }
+
+  #surpriseBox {
+    display: none;
+    background: #ff66a3;
+    color: white;
+    font-weight: bold;
+    padding: 15px 30px;
+    border-radius: 15px;
+    font-size: 18px;
+    box-shadow: 0 0 20px #ff66a3;
+    cursor: pointer;
+    border: none;
+    margin-top: 25px;
+    transition: transform 0.2s ease;
+  }
+
+  #surpriseBox:active {
+    transform: scale(0.95);
+  }
+
+  #finalMessage {
+    display: none;
+    text-align: center;
+    color: white;
+    font-size: 20px;
+    animation: fadeIn 2s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  .heart {
+    position: fixed;
+    color: #ff66a3;
+    font-size: 20px;
+    animation: floatUp 2s linear forwards;
+  }
+
+  @keyframes floatUp {
+    0% {transform: translateY(0) scale(1); opacity: 1;}
+    100% {transform: translateY(-150px) scale(1.5); opacity: 0;}
+  }
+
+  /* Dancing characters */
+  #dancers {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-top: 20px;
+    animation: fadeIn 2s ease forwards;
+  }
+
+  .pixel {
+    width: 50px;
+    height: 50px;
+    image-rendering: pixelated;
+    background-size: cover;
+    animation: dance 1s infinite;
+  }
+
+  @keyframes dance {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(3deg); }
+    50% { transform: translateY(0) rotate(0deg); }
+    75% { transform: translateY(-10px) rotate(-3deg); }
+  }
+</style>
+</head>
+<body>
+  <div id="terminal"></div>
+  <button id="surpriseBox">🎁 Open the ”fuck me senseless” surprise box</button>
+  <div id="finalMessage"></div>
+
+<script>
+const terminal = document.getElementById('terminal');
+const surpriseBox = document.getElementById('surpriseBox');
+const finalMessage = document.getElementById('finalMessage');
+
+const lines = [
+  '> Booting System of Love.exe...',
+  '> Connecting to fucking heart network...',
+  '> Searching for true fucking love...',
+  '> Match fucking found and we also gon fuck💖',
+  '> Acum ghici ce...',
+  '> System ready for a fucking surprise 💞:3333',
+  '> Tap the box like you would touch me...'
+];
+
+let i = 0;
+function typeLine() {
+  if (i < lines.length) {
+    terminal.innerHTML += lines[i] + "\n";
+    i++;
+    setTimeout(typeLine, 1000);
+  } else {
+    surpriseBox.style.display = 'block';
+  }
+}
+typeLine();
+
+let clickCount = 0;
+const messages = [
+  'I LOVE YOU SOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO GODDAM MUUUUUUUUUUUUUUUUUUUUUUUUCCCCCCCCCCHHHHHHHH :3333333333333💖💖💖💖💖💖💖',
+  'can you touch me?',
+  'YOU ARE MY AMAZING, HANDSOME, SWEET, DELICIOUS, ADORABLE, PERFECT, FINE MANNNNNNNUUUUHHHHHHHHHHHHHHH',
+  'CAN YOU FUCK ME ABSOLUTELY FRUITY JUICY?????????? ON GOD MAKE ME WALK LIKE A GRANDMAAAAUUHHH😩😩😩😩😩😩😩😩😩😩😩😩',
+  'Acum ghici ce urmeaza 🤭...'
+];
+
+surpriseBox.addEventListener('click', () => {
+  createHearts();
+  if (clickCount < messages.length - 1) {
+    terminal.innerHTML += "> " + messages[clickCount] + "\n";
+  } else {
+    startFinalScene();
+  }
+  clickCount++;
+});
+
+function createHearts() {
+  for (let i = 0; i < 5; i++) {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.textContent = '💖';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.top = '80vh';
+    heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 2000);
+  }
+}
+
+function startFinalScene() {
+  document.body.style.background = 'linear-gradient(135deg, #ff66a3, #ff99cc)';
+  terminal.style.display = 'none';
+  surpriseBox.style.display = 'none';
+  finalMessage.style.display = 'block';
+  finalMessage.innerHTML = `
+    <h2>💖 SYSTEM COMPLETE 💖</h2>
+    <p>Connection Status: OMG WE LOVE EACH OTHER SO GODDAM MUCH 🤭🤭🤭🤭🤭💞💞💞💞💞</p>
+    <p>Geo your hawt wife ❤️ Nik MY ABSOLUTELY DELICIOUS HUSBAND😋😋😋</p>
+  `;
+  confettiEffect();
+  heartLoop();
+}
+
+function confettiEffect() {
+  const colors = ['#ff66a3', '#ffccff', '#ffffff'];
+  for (let i = 0; i < 100; i++) {
+    const confetti = document.createElement('div');
+    confetti.style.position = 'fixed';
+    confetti.style.width = '6px';
+    confetti.style.height = '6px';
+    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.top = Math.random() * 100 + 'vh';
+    confetti.style.left = Math.random() * 100 + 'vw';
+    confetti.style.opacity = Math.random();
+    confetti.style.transition = 'transform 2s ease, opacity 2s ease';
+    document.body.appendChild(confetti);
+    setTimeout(() => {
+      confetti.style.transform = 'translateY(100px) rotate(720deg)';
+      confetti.style.opacity = 0;
+    }, 50);
+    setTimeout(() => confetti.remove(), 2500);
+  }
+}
+
+function heartLoop() {
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.textContent = '💖';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.top = Math.random() * 100 + 'vh';
+    heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 2000);
+  }, 300);
+}
+</script>
+</body>
+</html>
